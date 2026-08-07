@@ -1,3 +1,4 @@
+// Defaults live in the signature — no `props.text || "Click me"` needed.
 function Button({ text = "Click me", variant = "primary", disabled = false }) {
   return (
     <button className={`btn btn-${variant}`} disabled={disabled}>
@@ -7,5 +8,4 @@ function Button({ text = "Click me", variant = "primary", disabled = false }) {
 }
 
 export default Button;
-
 
