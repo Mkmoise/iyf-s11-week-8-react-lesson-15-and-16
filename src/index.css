@@ -136,3 +136,33 @@ body {
   padding: 1.5rem;
   color: var(--muted);
 }
+
+
+.stats { display: flex; gap: 1.5rem; padding: .75rem 1rem; background: #fff;
+         border: 1px solid var(--line); border-radius: 10px; margin-bottom: 1rem;
+         font-size: .9rem; color: var(--muted); }
+
+.create-post { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+               padding: 1.25rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+
+.create-post h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+
+.create-post label { font-weight: 600; font-size: .875rem; margin-bottom: .25rem; }
+
+.create-post input, .create-post textarea {
+  padding: .6rem .75rem; border: 1px solid #cbd5e1; border-radius: 6px;
+  font: inherit; margin-bottom: .75rem; }
+
+.create-post input:focus, .create-post textarea:focus, .search:focus {
+  outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.field-error { color: #dc2626; font-size: .8rem; margin: -.5rem 0 .75rem; }
+
+.char-count { color: var(--muted); font-size: .8rem; margin: -.5rem 0 .75rem; text-align: right; }
+
+.search { width: 100%; padding: .6rem .75rem; border: 1px solid #cbd5e1;
+          border-radius: 6px; font: inherit; margin-bottom: 1rem; }
+
+.post-actions { display: flex; gap: .5rem; margin-top: .75rem; }
+.btn-ghost { background: #f1f5f9; color: var(--ink); }
+.btn-liked { background: #fee2e2; color: #991b1b; }
