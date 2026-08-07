@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import Layout from './components/Layout';
+import PostCard from './components/PostCard';
+import Button from './components/Button';
+
+const posts = [
+  {
+    id: 1,
+    title: "Getting Started with React",
+    excerpt: "Components are just functions that return markup.",
+    author: "Amina",
+    date: "Jan 15, 2026",
+    featured: true,
+  },
+  {
+    id: 2,
+    title: "Why Flexbox Clicked For Me",
+    excerpt: "It stopped being magic once I understood the main axis.",
+    author: "Brian",
+    date: "Jan 14, 2026",
+  },
+  {
+    id: 3,
+    title: "My First Deployment",
+    excerpt: "Three clicks in GitHub Pages and it was live on the internet.",
+    author: "Cynthia",
+    date: "Jan 13, 2026",
+  },
+];
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Layout sidebar={<Sidebar />}>
+      <h2>Latest Posts</h2>
 
-      <div className="ticks"></div>
+      {/* Empty state FIRST — otherwise .map() on [] renders silent nothing */}
+      {posts.length === 0 ? (
+        <p className="empty">No posts yet. Be the first to write one.</p>
+      ) : (
+        posts.map((post) => (
+          <PostCard
+            key={post.id}          /* stable id, NOT the array index */
+            title={post.title}
+            excerpt={post.excerpt}
+            author={post.author}
+            date={post.date}
+            featured={post.featured}
+          />
+        ))
+      )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Button text="Load more" />
+      <Button text="Delete" variant="danger" />
+      <Button />                    {/* uses every default: "Click me", primary */}
+    </Layout>
+  );
 }
 
-export default App
+// Small enough to live here; move to its own file when it grows.
+function Sidebar() {
+  return (
+    <aside className="sidebar">
+      <h3>About</h3>
+      <p>A community of IYF Season 11 developers.</p>
+    </aside>
+  );
+}
+
+export default App;
+
