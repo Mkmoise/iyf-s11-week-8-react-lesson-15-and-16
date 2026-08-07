@@ -17,5 +17,3 @@ function Layout({ children, sidebar }) {
 }
 
 export default Layout;
-
-
